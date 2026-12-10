@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ed">
+  <title>Mild Steel vs. Stainless Steel Plate Weight | 304 and 316</title>
+  <meta name="description" content="Compare mild steel, 304 and 316 stainless steel plate weight. Get a density chart, a plate weight formula and worked examples for mixed-grade orders.">
+  <style>
+    :root { color-scheme: light; --paper: #f4f2ed; --panel: #fff; --ink: #14171c; --text: #363e4b; --muted: #4d5868; --accent: #2a3890; --wash: #eceef9; --line: #ddd8ce; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--text); font: 1.0625rem/1.7 Inter, system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(100% - 2rem, 65rem); margin-inline: auto; }
+    .hero { border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at top right, #d9def4, transparent 55%), #faf8f4; padding-block: clamp(2.5rem, 7vw, 5.2rem); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .52fr); align-items: center; gap: 2rem; }
+    h1, h2, h3, th, strong { color: var(--ink); }
+    h1 { font-size: clamp(2.3rem, 5.85vw, 4.4rem); line-height: 1.03; letter-spacing: -.052em; margin: 0 0 1rem; max-width: 15ch; }
+    .hero p { margin: 0; font-size: clamp(1.06rem, 2.3vw, 1.22rem); max-width: 46ch; }
+    article { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 4vw, 3rem); margin-block: 1.4rem 3rem; }
+    .contents { border-bottom: 1px solid var(--line); padding-bottom: .85rem; margin-bottom: 1.25rem; }
+    .contents ul { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; list-style: none; padding: 0; margin: 0; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; letter-spacing: -.025em; margin: 2.25rem 0 .7rem; }
+    h3 { font-size: 1.15rem; margin: 1.35rem 0 .3rem; line-height: 1.3; }
+    p, ul { margin: 0 0 1rem; }
+    .formula { padding: .9rem 1rem; background: var(--wash); border-left: 4px solid var(--accent); border-radius: 0 .45rem .45rem 0; }
+    .formula p:last-child, article > p:last-child { margin-bottom: 0; }
+    .scroll { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: .6rem; }
+    table { width: 100%; min-width: 29rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption { padding: .65rem .85rem; text-align: left; background: var(--wash); color: var(--ink); font-weight: 650; }
+    th, td { padding: .55rem .85rem; text-align: left; border-top: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); background: #faf8f4; padding: 1.4rem 0 2rem; }
+    footer p { margin-bottom: .65rem; color: var(--muted); font-size: .96rem; }
+    .socials { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+    .socials a { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--panel); }
+    .socials a:hover { background: var(--wash); }
+    .socials svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+    @media (max-width: 42rem) { .hero .wrap { grid-template-columns: 1fr; gap: 1.2rem; } }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 3.5rem); }
+    .hero h1 { font-size: clamp(2.45rem, 5.8vw, 4.5rem); }
+    .hero-photo, .photo { margin: 0; min-width: 0; }
+    .hero-photo img, .photo img { display: block; width: 100%; height: auto; background: #e1e6f6; border-radius: .8rem; }
+    .hero-photo img { box-shadow: 0 1rem 2rem #17214a29; }
+    figcaption { padding-top: .5rem; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+    .jump { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 650; border-radius: .45rem; padding: .53rem .8rem; margin-top: 1rem; }
+    .jump:hover { text-decoration: underline; }
+    .photo-pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); gap: 1.35rem; align-items: start; margin: 1.3rem 0; }
+    .photo-pair.reverse { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); }
+    .photo-pair h3 { margin-top: 0; }
+    .photo-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .photo-pair p:last-child { margin-bottom: 0; }
+    .weight-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 1rem 0; }
+    .weight-results > div { border: 1px solid #c9cfeb; border-radius: .6rem; padding: .7rem .9rem; background: #f6f7fc; }
+    .weight-results dt { color: var(--muted); font-size: .91rem; }
+    .weight-results dd { margin: 0; color: var(--accent); font-variant-numeric: tabular-nums; font-size: clamp(1rem, 3.5vw, 1.5rem); font-weight: 750; }
+    tfoot { background: #f6f7fc; font-weight: 700; }
+    .sources { color: var(--muted); font-size: .94rem; }
+    .sources ul { margin-bottom: 0; }
+    @media (max-width: 45rem) {
+      .hero .wrap, .photo-pair, .photo-pair.reverse { grid-template-columns: 1fr; }
+      .photo-pair img { max-height: 26rem; }
+    }
+    @media (max-width: 29rem) { .weight-results { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Mild Steel vs. Stainless Steel Plate Weight</h1>
+          <p>Compare mild steel, 304 stainless and 316 stainless at the same dimensions, then use the worked examples to estimate a plate order.</p>
+          <a class="jump" href="#example">See the worked example</a>
+        </div>
+        <figure class="hero-photo">
+          <img src="metal-sheet-warehouse.webp" width="1200" height="800" fetchpriority="high" alt="Stacks of flat metal stock inside an industrial warehouse">
+          <figcaption>Photograph by <a href="https://www.pexels.com/photo/industrial-warehouse-with-stacked-metal-sheets-36397989/">Willians Huerta</a> · <a href="https://www.pexels.com/license/">Pexels</a></figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <article class="wrap">
+      <nav class="contents" aria-label="In this guide">
+        <ul>
+          <li><a href="#density">Density chart</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#quotation">Mixed-grade quote</a></li>
+          <li><a href="#checks">Drawing checks</a></li>
+          <li><a href="#questions">FAQs</a></li>
+        </ul>
+      </nav>
+
+      <p>At the same dimensions, 304 and 316 stainless steel plates are slightly heavier than the mild steel plate in this comparison. Using nominal densities of 7,850 kg/m³ for mild steel, 7,900 kg/m³ for 304 and 8,000 kg/m³ for 316, a solid 1,500 × 750 × 12 mm plate weighs about <strong>105.98 kg</strong>, <strong>106.65 kg</strong> or <strong>108.00 kg</strong>, respectively.</p>
+      <p>To check your own sizes, enter the plate dimensions, material and quantity in the <a href="https://steelplateweightcalculator.com/">steel plate weight calculator</a>. Check that the density shown matches your supplier’s data if the quoted weight depends on a specific grade. The first comparison in this guide holds the geometry constant, so you can see the effect of density before comparing plates of different thicknesses.</p>
+      <p>The difference is modest on a single blank, but it becomes visible when you quote a long production run. It also matters which weight you are comparing. The calculated weight of a rectangular blank reflects its full outline. A finished part that has been drilled or profiled has less steel, while a supplier’s shipping ticket may include packaging.</p>
+
+      <section aria-labelledby="density">
+        <h2 id="density">Mild steel, 304 and 316 density chart</h2>
+        <p>Density tells you how much mass there is in a given volume. Use the density from the material data sheet when you know the supplier and grade. For an early estimate, the values below provide a consistent basis. The mild steel row uses 7,850 kg/m³ as a nominal structural steel value. The stainless rows use Outokumpu’s published figures for Core 304/4301 and Supra 316/4401.</p>
+        <div class="scroll" role="region" aria-label="Mild steel and stainless steel density comparison" tabindex="0">
+          <table>
+            <caption>Nominal densities and weight per square metre at 12 mm</caption>
+            <thead><tr><th scope="col">Material</th><th scope="col">Density (kg/m³)</th><th scope="col">Density (g/cm³)</th><th scope="col">Weight (kg/m²)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mild steel</th><td>7,850</td><td>7.85</td><td>94.20</td></tr>
+              <tr><th scope="row">304 stainless steel</th><td>7,900</td><td>7.90</td><td>94.80</td></tr>
+              <tr><th scope="row">316 stainless steel</th><td>8,000</td><td>8.00</td><td>96.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The density units in the table describe the same property. A value of 7.90 g/cm³ equals 7,900 kg/m³. Entering 7.90 into a field that expects kg/m³ would make the result a thousand times too small. Check the unit next to the density field before you copy a value, especially when taking it from a technical table written for a different market.</p>
+        <p>If a quotation lists an unfamiliar grade or a proprietary alloy name, keep the supplier’s value in the worksheet and record where it came from. This lets anyone reviewing the quote see why the same nominal size might have a slightly different estimate in two bids.</p>
+        <div class="photo-pair">
+          <div>
+            <h3>Read the grade before comparing weight</h3>
+            <p>A finish description such as brushed or polished describes the surface. It does not establish the alloy or the density you should enter. Use the grade on the drawing or supplier paperwork. If the line just says “stainless,” ask which grade was quoted before carrying the estimate into a purchase order.</p>
+            <p>For the nominal values above, 304 is about 0.64% heavier than mild steel at an equal volume. The 316 example is about 1.91% heavier. These percentages apply to the chosen densities and do not establish a universal weight difference for every product sold under those grade names.</p>
+          </div>
+          <figure class="photo">
+            <img src="laser-cut-stainless-panel.webp" width="860" height="824" loading="lazy" decoding="async" alt="Laser-cut stainless steel panel with circular openings">
+            <figcaption>Laser-cut stainless panel · <a href="https://commons.wikimedia.org/wiki/File:Lasermach.jpg">Ulfbastel, Wikimedia Commons</a> · Public domain</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="example">
+        <h2 id="example">Worked example for a 1,500 × 750 × 12 mm plate</h2>
+        <p>The face area is 1.5 m × 0.75 m, or 1.125 m². At 12 mm thick, that is 1.125 × 0.012 m, giving a volume of 0.0135 m³. Multiplying by 7,850 gives 105.975 kg for mild steel. Use that same volume with 7,900 for 304 and 8,000 for 316 to compare the other two grades.</p>
+        <p class="formula"><strong>Plate weight (kg) = length (mm) × width (mm) × thickness (mm) × density (kg/m³) ÷ 1,000,000,000</strong></p>
+        <dl class="weight-results" aria-label="Calculated weight for one plate">
+          <div><dt>Mild steel</dt><dd>105.98 kg</dd></div>
+          <div><dt>304 stainless</dt><dd>106.65 kg</dd></div>
+          <div><dt>316 stainless</dt><dd>108.00 kg</dd></div>
+        </dl>
+        <p>For 24 pieces at the same size, the difference between the mild steel and 316 estimates grows to <strong>48.60 kg</strong>. Multiply the unrounded per-piece result by quantity. If you multiply the rounded mild steel value of 105.98 kg by 24, you get 2,543.52 kg. Using the unrounded value gives 2,543.40 kg.</p>
+        <p>You can cross-check the result using the weight per square metre in the table. A 12 mm 316 plate weighs 96 kg/m². Multiply by the 1.125 m² face area and you get 108 kg again. This approach is convenient if an estimating system already stores the face area and you only need to check the mass for each grade.</p>
+      </section>
+
+      <section aria-labelledby="quotation">
+        <h2 id="quotation">Calculate a mixed-grade plate quote</h2>
+        <p>Suppose the order calls for eight mild steel blanks, six 304 blanks and ten 316 blanks, all at 1,500 × 750 × 12 mm. Using a single density for all 24 pieces would hide the differences between the order lines. Open the <a href="https://steelplateweightcalculator.com/">steel plate weight calculator</a> and work through each grade as its own line. Enter the quantity for that line, record its weight, then add the three results.</p>
+        <p>Keep each material line separate even if all rectangles have the same part number on an early drawing. In this example the mixed order totals 2,567.70 kg. Assuming all 24 blanks are mild steel would put the estimate at 2,543.40 kg, a difference of 24.30 kg. The separate rows give you a simple way to reconcile the order if quantities change before cut plans are issued.</p>
+        <div class="scroll" role="region" aria-label="Mixed-grade plate order weights" tabindex="0">
+          <table>
+            <caption>Worked quote for 24 solid blanks</caption>
+            <thead><tr><th scope="col">Material</th><th scope="col">Quantity</th><th scope="col">Line weight (kg)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mild steel</th><td>8</td><td>847.80</td></tr>
+              <tr><th scope="row">304 stainless steel</th><td>6</td><td>639.90</td></tr>
+              <tr><th scope="row">316 stainless steel</th><td>10</td><td>1,080.00</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Order total</th><td>24</td><td>2,567.70</td></tr></tfoot>
+          </table>
+        </div>
+        <p>If a supplier prices by kilogram, apply the quoted rate for each material to its own line weight. The weight and pricing basis can also differ by line. For example, a supplier may bill one grade by full stock plate and quote another as cut-to-size blanks. Record which basis applies before comparing prices. Ask whether cutting, packaging or freight is already included when two quotes show different totals.</p>
+        <p>A useful estimate records the grade, thickness, face dimensions and quantity next to the result. If a revised drawing changes the thickness on one order line, you can update that line alone. The original calculation remains traceable, especially when the supplier has already priced the other pieces.</p>
+      </section>
+
+      <section aria-labelledby="checks">
+        <h2 id="checks">When thickness and cutouts matter more than grade</h2>
+        <div class="photo-pair measure">
+          <div>
+            <h3>Confirm the thickness on the drawing</h3>
+            <p>With area and density fixed, a plate that changes from 10 to 12 mm weighs 20% more. That is a larger change than the 1.91% density difference between the mild steel and 316 examples. At the same 1.125 m² face area, a 10 mm 316 plate would weigh 90 kg, while a 12 mm mild steel plate would weigh about 105.98 kg. That comparison changes both thickness and grade, so retain both fields on the estimate.</p>
+            <p>Check whether the stated size is the ordered nominal thickness or an observed measurement. If you need to reconcile a delivery, the dimensions and the scale record for that specific plate are more useful than a stock chart. Keep quantities and units consistent between the drawing, the quote and the receipt.</p>
+          </div>
+          <figure class="photo">
+            <img src="metal-thickness-micrometer.webp" width="950" height="635" loading="lazy" decoding="async" alt="Digital outside micrometer touching both sides of a metal edge">
+            <figcaption>Photograph by <a href="https://www.pexels.com/photo/precision-digital-caliper-measuring-metal-object-36003970/">Michael Orshan</a> · <a href="https://www.pexels.com/license/">Pexels</a></figcaption>
+          </figure>
+        </div>
+        <div class="photo-pair reverse">
+          <figure class="photo">
+            <img src="steel-plate-cutting-table.webp" width="800" height="599" loading="lazy" decoding="async" alt="Cut steel parts and surrounding stock on a CNC plasma cutting table">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:2X6m-Steel-Plate-CNC-Laser-Plasma-Cutting-Table_.jpg">Zgyricky, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · WebP conversion</figcaption>
+          </figure>
+          <div>
+            <h3>Use the net area for cut profiles</h3>
+            <p>Suppose the 304 blank is cut to a shape with a net face area of 1.050 m². At the same 12 mm thickness, its estimated weight becomes 1.050 m² × 0.012 m × 7,900 kg/m³, or <strong>99.54 kg</strong>. That is 7.11 kg less than the uncut rectangular blank. Use the net area only if it already accounts for every through-hole and opening.</p>
+            <p>For a pocket or bevel that removes material to varying depths, volume is the better input. Ask for the model’s finished volume or calculate the volume removed separately. Then label the result as finished-part weight so it can be compared with the right line on the packing list.</p>
+          </div>
+        </div>
+        <h3>Track the purchased blank and finished part on separate lines</h3>
+        <p>A cutout reduces the material that stays in a part, while the surrounding stock may still be part of what you buy. If the supplier confirms that the 304 example starts from a solid blank, use 106.65 kg to record that starting material and 99.54 kg as the finished-part estimate. If the supplier instead quotes a pre-cut profile, note that pricing basis explicitly and ask whether the quoted figure includes an allowance for trimming.</p>
+        <p>For a drawing with repeated cutouts, check whether the CAD area already deducts them before adjusting the mass. Deducting the holes twice can create a larger discrepancy than choosing the wrong density for the alloy. It also helps to confirm whether an area on the drawing belongs to a single part or an entire nested sheet. Apply the thickness and density to the matching area before entering the quantity on the estimate.</p>
+        <p>Include the drawing revision when you share the calculation. If a later revision adds a cutout or changes the quantity of one grade, you can compare the old and new line weights without changing the material assumptions for the rest of the order. This is also useful when one part of an order ships later and the packing list needs to show only the pieces in that shipment.</p>
+        <p>When receiving a mixed shipment, also check what was weighed. A gross pallet or crate weight includes more than the steel. Compare the calculated total with the equivalent net steel weight, and keep the gross figure separately if it is needed for freight paperwork.</p>
+      </section>
+
+      <section aria-labelledby="questions">
+        <h2 id="questions">Mild steel and stainless plate weight FAQs</h2>
+        <h3>Can I use 7,850 kg/m³ for stainless steel?</h3>
+        <p>Use the density for the stainless grade you are estimating when it is known. In this example, applying the mild steel figure to a 316 plate would underestimate the weight by 2.025 kg per blank. The effect becomes larger as quantity or plate volume increases.</p>
+
+        <h3>How do I convert the estimate to pounds?</h3>
+        <p>Multiply kilograms by about 2.20462. A 108 kg plate is about 238.10 lb. Keep the metric result at full precision until you have converted and rounded the final weight. For a mixed order, convert the total once if all line weights have already been calculated in kilograms.</p>
+
+        <h3>Is 316 always heavier than 304?</h3>
+        <p>The cited 316/4401 has a higher nominal density than the cited 304/4301, so it weighs more at equal volume. A thinner or smaller 316 plate can weigh less. Check the exact alloy and dimensions instead of treating the grade comparison as a guarantee about two finished parts.</p>
+
+        <h3>Which figure should I send with a purchase enquiry?</h3>
+        <p>Send the grade, dimensions, thickness, piece count and whether you want full stock or finished blanks. Include your theoretical weight as an estimate and ask the supplier to identify the weight used for pricing. This gives both parties a consistent basis for reviewing the quote when it comes back.</p>
+      </section>
+
+      <section class="sources" aria-labelledby="references">
+        <h2 id="references">Material density references</h2>
+        <ul>
+          <li><a href="https://www2.gerdau.com/sites/gln_gerdau/files/downloadable_files/epd_gerdau_petersburg_structural_steel.pdf">Gerdau structural steel product declaration</a></li>
+          <li><a href="https://www.outokumpu.com/sv-se/products/product-ranges/-/media/files/products/core/outokumpu-core-range-datasheet.pdf">Outokumpu Core range datasheet for 304</a></li>
+          <li><a href="https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf">Outokumpu Supra range datasheet for 316</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Steel Plate Weight Calculator profiles</p>
+      <ul class="socials" aria-label="Social profiles">
+        <li><a href="https://www.reddit.com/user/steelplateweightcalc/" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm7 10.8a1.8 1.8 0 0 1-1 1.6 3 3 0 0 1 0 .5c0 2.1-2.7 3.8-6 3.8s-6-1.7-6-3.8a3 3 0 0 1 0-.5 1.8 1.8 0 1 1 2-3 8.5 8.5 0 0 1 3.5-1l.8-3.5.3-.2 3.4.7a1.35 1.35 0 1 1-.2.8l-2.8-.6-.6 2.8c1.4.1 2.7.5 3.6 1.1a1.8 1.8 0 0 1 3 1.3ZM10 14.7a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8Zm4 0a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8Zm-.1 1c-.5.4-1.1.6-1.9.6s-1.4-.2-1.9-.6a.4.4 0 0 0-.5.6c.6.5 1.4.8 2.4.8s1.8-.3 2.4-.8a.4.4 0 0 0-.5-.6Z"/></svg></a></li>
+        <li><a href="https://x.com/steelplatewecal" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.5l7.3-8.4L1.9 2h6.4l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/channel/UCF-aglA1prhXBn5W5Ja_-fw" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7a2.8 2.8 0 0 0-2-2c-1.8-.5-9-.5-9-.5s-7.2 0-9 .5a2.8 2.8 0 0 0-2 2 29 29 0 0 0 0 10 2.8 2.8 0 0 0 2 2c1.8.5 9 .5 9 .5s7.2 0 9-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 0-10ZM10 15.4V8.6l6 3.4-6 3.4Z"/></svg></a></li>
+        <li><a href="https://www.pinterest.com/steelplateweightcalculator/" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1-.2-2.4.1-3.5l1.5-6.5s-.4-.8-.4-1.9c0-1.8 1-3.1 2.3-3.1 1.1 0 1.6.8 1.6 1.8 0 1.1-.7 2.7-1 4.2-.3 1.2.6 2.2 1.8 2.2 2.1 0 3.7-2.3 3.7-5.5 0-2.9-2.1-5-5-5-3.4 0-5.4 2.6-5.4 5.2 0 1 .4 2.1 1 2.7l.1.4-.4 1.4c-.1.2-.2.3-.5.2-1.7-.8-2.8-3.1-2.8-5 0-4 2.9-7.6 8.3-7.6 4.3 0 7.7 3 7.7 7.1 0 4.3-2.7 7.7-6.5 7.7-1.3 0-2.6-.7-3-1.4l-.8 3.3c-.3 1-1 2.3-1.5 3.2A12 12 0 1 0 12 0Z"/></svg></a></li>
+        <li><a href="https://www.quora.com/profile/Steel-Plate-Weight-Calculator" aria-label="Quora" title="Quora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.4 9.4 0 0 1 6.6 16.1c.7 1 1.2 1.4 2 1.4.5 0 .9-.2 1.2-.5l.9 1c-.8 1.1-2 2-3.7 2-1.6 0-2.7-.8-3.6-2.2-1.1.4-2.2.6-3.4.6A9.2 9.2 0 1 1 12 2Zm0 1.8c-3.3 0-5.2 2.8-5.2 7.4s1.9 7.4 5.2 7.4c.8 0 1.6-.2 2.2-.5-.7-1-1.5-1.7-2.8-1.7l.1-1.3c1.8-.1 3.2.3 4.4 1.1.9-1.3 1.3-3 1.3-5 0-4.6-1.9-7.4-5.2-7.4Z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
